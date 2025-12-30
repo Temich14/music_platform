@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <h1 class="page-title">Главная</h1>
+
+    <h2 class="section-title">Новые релизы</h2>
+
+    <div class="grid">
+        {% for album in albums %}
+            <a href="{% url 'album' album.id %}" class="grid-item">
+                {% if album.cover %}
+                    <img src="{{ album.cover.url }}" class="cover">
+                {% else %}
+                    <div class="cover placeholder"></div>
+                {% endif %}
+
+                <h4>{{ album.title }}</h4>
+                <p class="muted">{{ album.artist.name }} • {{ album.release_date.year }}</p>
+            </a>
+        {% endfor %}
+    </div>
+
+    <h2 class="section-title">Исполнители</h2>
+
+    <div class="grid artists-grid">
+        {% for artist in artists %}
+            <a href="{% url 'artist' artist.id %}" class="grid-item">
+                {% if artist.image %}
+                    <img src="{{ artist.image.url }}" class="cover artist-cover">
+                {% else %}
+                    <div class="cover placeholder"></div>
+                {% endif %}
+
+                <h4>{{ artist.name }}</h4>
+            </a>
+        {% endfor %}
+    </div>
+
+{% endblock %}

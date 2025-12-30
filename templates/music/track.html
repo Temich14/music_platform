@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="track-hero">
+    <div class="track-hero-inner">
+
+        {% if track.album.cover %}
+            <img src="{{ track.album.cover.url }}" class="track-cover">
+        {% endif %}
+
+        <div class="track-info">
+            <span class="label">ТРЕК</span>
+
+            <h1 class="track-title">{{ track.title }}</h1>
+
+            <div class="track-meta">
+                <a href="{% url 'artist' track.album.artist.id %}" class="meta-link">
+                    {{ track.album.artist.name }}
+                </a>
+                <span class="dot">•</span>
+                <a href="{% url 'album' track.album.id %}" class="meta-link">
+                    {{ track.album.title }}
+                </a>
+                <span class="dot">•</span>
+                <span>{{ track.duration }} сек</span>
+            </div>
+
+            {% if user.is_authenticated %}
+                <div class="track-actions">
+                    <a href="{% url 'track_like' track.id %}" class="like-btn-big">
+                        ❤️
+                    </a>
+
+                    <form method="post" class="inline-form">
+                        {% csrf_token %}
+                        {{ form.collection }}
+                        <button class="btn btn-outline">＋ В коллекцию</button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

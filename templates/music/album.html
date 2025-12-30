@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <div class="album-header">
+        {% if album.cover %}
+            <img src="{{ album.cover.url }}" class="album-cover-large">
+        {% endif %}
+
+        <div class="album-info">
+            <span class="muted">АЛЬБОМ</span>
+            <h1>{{ album.title }}</h1>
+
+            <p class="muted">
+                <a href="{% url 'artist' album.artist.id %}">
+                    {{ album.artist.name }}
+                </a> • {{ album.release_date }}
+            </p>
+
+            <p class="muted">
+                {{ album.tracks.count }} треков
+            </p>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Заголовки списка треков -->
+    <div class="track-header spotify">
+        <span class="th-index">#</span>
+        <span class="th-title">Название</span>
+        <span class="th-duration">⏱</span>
+    </div>
+
+    <ul class="track-list">
+        {% for track in album.tracks.all %}
+            <li>
+                <span class="track-index">{{ forloop.counter }}</span>
+
+                <span class="track-duration muted">
+                <a href="{% url 'track' track.id %}">
+                    {{ track.title }}
+                </a>
+            </span>
+
+                <span class="track-duration muted">
+                {{ track.duration }} сек
+            </span>
+            </li>
+        {% endfor %}
+    </ul>
+
+
+{% endblock %}

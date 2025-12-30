@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Мои коллекции</h1>
+
+<form method="post" class="inline-form">
+    {% csrf_token %}
+    {{ form.name }}
+    <button class="btn">Создать</button>
+</form>
+
+{% for c in collections %}
+<div class="card collection">
+    <h3>{{ c.name }}</h3>
+
+    <ul class="track-list">
+        {% for t in c.tracks.all %}
+            <li>
+                {{ t.title }}
+                <span class="muted">{{ t.album.artist.name }}</span>
+            </li>
+        {% empty %}
+            <li class="muted">Пусто</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endfor %}
+
+{% endblock %}

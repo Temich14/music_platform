@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ===== HEADER ===== -->
+<div class="artist-header">
+    {% if artist.image %}
+        <img src="{{ artist.image.url }}" class="artist-avatar-large">
+    {% endif %}
+
+    <div>
+        <span class="label">АРТИСТ</span>
+        <h1 class="page-title">{{ artist.name }}</h1>
+        <p class="muted">{{ artist.bio }}</p>
+    </div>
+</div>
+
+<!-- ===== ALBUMS ===== -->
+<h2 class="section-title">Альбомы</h2>
+
+<div class="grid">
+    {% for album in albums %}
+        <a href="{% url 'album' album.id %}" class="grid-item">
+            {% if album.cover %}
+                <img src="{{ album.cover.url }}" class="cover">
+            {% endif %}
+            <h4>{{ album.title }}</h4>
+            <span class="muted">{{ album.release_date.year }}</span>
+        </a>
+    {% endfor %}
+</div>
+
+<!-- ===== DIVIDER ===== -->
+<hr class="section-divider">
+
+<!-- ===== BIO ===== -->
+<h2 class="section-title">История</h2>
+
+<div class="bio">
+
+    {% for block in blocks %}
+
+        {% if block.type == "text" %}
+            <div class="bio-text fade-in">
+                {{ block.text|linebreaks }}
+            </div>
+        {% endif %}
+
+        {% if block.type == "image" and block.image %}
+            <div class="bio-image fade-in">
+                <img src="{{ block.image.url }}">
+            </div>
+        {% endif %}
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

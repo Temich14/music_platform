@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1>Регистрация</h1>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.username }}
+                {{ form.email }}
+                {{ form.password1 }}
+                {{ form.password2 }}
+
+                <button class="btn auth-btn">Создать аккаунт</button>
+            </form>
+
+            <p class="muted">
+                Уже есть аккаунт?
+                <a href="{% url 'login' %}">Войти</a>
+            </p>
+        </div>
+    </div>
+
+{% endblock %}

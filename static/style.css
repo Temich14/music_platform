@@ -1,0 +1,606 @@
+/* ====== RESET ====== */
+* {
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ====== BODY ====== */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #1c1c1c 0%, #121212 40%);
+    color: #fff;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ====== SIDEBAR ====== */
+.sidebar {
+    width: 240px;
+    background: #000;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    margin: 0 0 24px;
+    font-size: 20px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #b3b3b3;
+    font-weight: 500;
+}
+
+.sidebar a:hover {
+    background: #1a1a1a;
+    color: #fff;
+}
+
+.sidebar-footer::before {
+    content: "";
+    height: 1px;
+    background: #282828;
+    margin-bottom: 12px;
+}
+
+/* ====== CONTENT ====== */
+.content {
+    flex: 1;
+    padding: 32px;
+}
+
+/* ====== CARD ====== */
+.card {
+    background: #181818;
+    border-radius: 12px;
+    padding: 28px;
+    max-width: 900px;
+}
+
+.card h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    margin-top: 32px;
+    margin-bottom: 12px;
+}
+
+/* ====== TEXT ====== */
+.muted {
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* ====== BUTTON ====== */
+.btn {
+    background: #1db954;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.2s;
+}
+
+.btn:hover {
+    background: #1ed760;
+    transform: scale(1.05);
+}
+
+/* ====== FORMS ====== */
+input, select {
+    background: #121212;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #fff;
+    padding: 8px 10px;
+    margin-right: 8px;
+}
+
+/* ====== LISTS ====== */
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ====== TRACK LIST (Spotify-like) ====== */
+.list li {
+    padding: 10px 14px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+}
+
+.list li:hover {
+    background: #282828;
+}
+
+.list li a {
+    flex: 1;
+}
+
+/* ====== SEARCH ====== */
+form {
+    margin-bottom: 32px;
+}
+
+form input {
+    width: 260px;
+}
+
+/* ====== GRID (albums/artists) ====== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.grid-item {
+    background: #181818;
+    padding: 16px;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.grid-item:hover {
+    background: #282828;
+}
+
+.grid-item h4 {
+    margin: 10px 0 4px;
+}
+
+/* ====== TRACK PAGE ====== */
+.track-meta {
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+/* ====== COLLECTIONS ====== */
+.collection {
+    margin-top: 24px;
+}
+
+.album-cover,
+.track-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.album-cover-large {
+    width: 220px;
+    border-radius: 12px;
+    margin-right: 32px;
+}
+
+.artist-avatar-large {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 32px;
+}
+
+.track-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.track-main {
+    flex: 1;
+}
+
+.like-btn {
+    color: #1db954;
+    font-size: 18px;
+    transition: transform 0.1s ease;
+}
+
+.like-btn:hover {
+    transform: scale(1.2);
+}
+
+.album-header,
+.artist-header,
+.track-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.placeholder {
+    background: #333;
+}
+
+.cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.circle {
+    border-radius: 50%;
+}
+
+.track-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+/* ===== TRACK PAGE ===== */
+
+.track-hero {
+    background: linear-gradient(
+            180deg,
+            rgba(30, 215, 96, 0.25) 0%,
+            #121212 70%
+    );
+    padding: 60px 40px;
+    border-radius: 14px;
+}
+
+.track-hero-inner {
+    display: flex;
+    align-items: flex-end;
+    gap: 40px;
+}
+
+/* COVER */
+.track-cover {
+    width: 260px;
+    height: 260px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* INFO */
+.track-info {
+    flex: 1;
+}
+
+.label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #b3b3b3;
+}
+
+/* TITLE */
+.track-title {
+    font-size: 64px;
+    font-weight: 900;
+    margin: 10px 0 14px;
+}
+
+/* META */
+.track-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #b3b3b3;
+    font-size: 15px;
+}
+
+.meta-link {
+    color: #fff;
+    font-weight: 500;
+}
+
+.meta-link:hover {
+    text-decoration: underline;
+}
+
+.dot {
+    opacity: 0.6;
+}
+
+/* ACTIONS */
+.track-actions {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.like-btn-big {
+    font-size: 28px;
+    color: #1db954;
+    transition: transform 0.15s ease;
+}
+
+.like-btn-big:hover {
+    transform: scale(1.2);
+}
+
+/* BUTTON VARIANT */
+.btn-outline {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+}
+
+.btn-outline:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* INLINE FORM */
+.inline-form {
+    display: inline-block;
+}
+
+.page-title {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    margin: 28px 0 16px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.grid-item {
+    text-decoration: none;
+    color: #fff;
+}
+
+.grid-item h4 {
+    margin: 12px 0 4px;
+    font-size: 16px;
+}
+
+.grid-item p {
+    font-size: 14px;
+}
+
+.placeholder {
+    background: linear-gradient(135deg, #333, #222);
+}
+
+/* ===== AUTH ===== */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.auth-card {
+    background: #181818;
+    padding: 40px;
+    border-radius: 16px;
+    width: 380px;
+    text-align: center;
+}
+
+.auth-card h1 {
+    margin-bottom: 24px;
+    font-size: 28px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #121212;
+    color: #fff;
+    font-size: 14px;
+}
+
+.auth-card input:focus {
+    outline: none;
+    border-color: #1db954;
+}
+
+/* 🔥 КНОПКА */
+.auth-btn {
+    margin-top: 16px;
+    padding: 12px;
+    width: 100%;
+    font-size: 16px;
+    border-radius: 999px;
+    background: #1db954;
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+.auth-btn:hover {
+    background: #1ed760;
+}
+
+.auth-card a {
+    color: #1db954;
+    font-weight: 500;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.logout-btn {
+    background: none;
+    border: none;
+    color: #b3b3b3;
+    cursor: pointer;
+    padding: 0;
+    font-size: 14px;
+    text-align: left;
+}
+
+.logout-btn:hover {
+    color: #1db954;
+}
+
+.bio {
+    max-width: 900px;
+}
+
+.bio-text {
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 40px 0;
+}
+
+.bio-image {
+    margin: 60px 0;
+}
+
+.bio-image img {
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 12px 50px rgba(0,0,0,0.6);
+}
+
+/* ===== FADE IN ===== */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== DIVIDER ===== */
+.section-divider {
+    margin: 60px 0 40px;
+    border: none;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #333,
+        transparent
+    );
+}
+
+/* ===== BIO SECTION ===== */
+.bio {
+    margin-top: 20px;
+}
+
+/* Заголовок "История" */
+.section-title {
+    margin-top: 40px;
+}
+
+.artists-grid .artist-cover {
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.divider {
+    margin: 24px 0;
+    border: none;
+    border-top: 1px solid #333;
+}
+
+.track-header {
+    display: grid;
+    grid-template-columns: 40px 1fr 120px;
+    padding: 8px 0;
+    font-size: 14px;
+    color: #888;
+}
+
+.track-list li {
+    display: grid;
+    grid-template-columns: 40px 1fr 120px;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
+}
+
+.track-header.spotify {
+    display: grid;
+    grid-template-columns: var(--track-grid);
+    align-items: center;
+
+    padding: 8px 0;
+    margin-top: 16px;
+
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a7a7a7;
+
+    border-bottom: 1px solid #2a2a2a;
+}
+
+
+.track-header.spotify span {
+    user-select: none;
+}
+
+.th-index {
+    text-align: left;
+}
+
+.th-title {
+    padding-left: 4px;
+}
+
+.th-duration {
+    text-align: right;
+    padding-right: 8px;
+}
+
+.track-list li {
+    display: grid;
+    grid-template-columns: var(--track-grid);
+    align-items: center;
+
+    padding: 10px 0;
+    font-size: 14px;
+
+    border-bottom: 1px solid #222;
+}
+
+.track-list li:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+:root {
+    --track-grid: 40px 1fr 100px;
+}

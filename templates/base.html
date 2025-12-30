@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Music</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">🎧 Music</div>
+
+    <nav class="menu">
+        <a href="{% url 'home' %}">🏠 Главная</a>
+        <a href="{% url 'search' %}">🔍 Поиск</a>
+        <a href="{% url 'collections' %}">📁 Мои коллекции</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        {% if user.is_authenticated %}
+            <span class="muted">{{ user.username }}</span>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="logout-btn">Выйти</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Войти</a>
+        {% endif %}
+    </div>
+</aside>
+
+<main class="content">
+    {% block content %}{% endblock %}
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const elements = document.querySelectorAll(".fade-in");
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, {
+            threshold: 0.2
+        });
+
+        elements.forEach(el => observer.observe(el));
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <h1>Поиск</h1>
+
+    <form method="get" class="search-form">
+        <input name="q" placeholder="Трек, альбом или артист" value="{{ query }}">
+        <button class="btn">Найти</button>
+    </form>
+
+    {% if tracks %}
+        <h2 class="section-title">Треки</h2>
+        <ul class="track-list">
+            {% for track in tracks %}
+                <li>
+                    {% if track.album.cover %}
+                        <img src="{{ track.album.cover.url }}" class="track-thumb">
+                    {% endif %}
+
+                    <div class="track-main">
+                        <a href="{% url 'track' track.id %}">{{ track.title }}</a>
+                        <span class="muted">{{ track.album.artist.name }}</span>
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'track_like' track.id %}" class="like-btn">❤️</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if albums %}
+        <h2 class="section-title">Альбомы</h2>
+        <div class="grid">
+            {% for album in albums %}
+                <a href="{% url 'album' album.id %}" class="grid-item">
+                    {% if album.cover %}
+                        <img src="{{ album.cover.url }}" class="cover">
+                    {% endif %}
+                    <h4>{{ album.title }}</h4>
+                    <span class="muted">{{ album.artist.name }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if artists %}
+        <h2 class="section-title">Артисты</h2>
+        <div class="grid">
+            {% for artist in artists %}
+                <a href="{% url 'artist' artist.id %}" class="grid-item">
+                    {% if artist.image %}
+                        <img src="{{ artist.image.url }}" class="cover circle">
+                    {% endif %}
+                    <h4>{{ artist.name }}</h4>
+                    <span class="muted">Артист</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+{% endblock %}
